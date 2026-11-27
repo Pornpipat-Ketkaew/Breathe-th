@@ -1,10 +1,10 @@
 # Breathe TH · ค่าฝุ่นวันนี้
 
-[![CI](https://github.com/Pornpipat-Ketkaew/breathe-th/actions/workflows/ci.yml/badge.svg)](https://github.com/Pornpipat-Ketkaew/breathe-th/actions/workflows/ci.yml)
-[![Deploy](https://github.com/Pornpipat-Ketkaew/breathe-th/actions/workflows/pages.yml/badge.svg)](https://github.com/Pornpipat-Ketkaew/breathe-th/actions/workflows/pages.yml)
+[![CI](https://github.com/Pornpipat-Ketkaew/Breathe-th/actions/workflows/ci.yml/badge.svg)](https://github.com/Pornpipat-Ketkaew/Breathe-th/actions/workflows/ci.yml)
+[![Deploy](https://github.com/Pornpipat-Ketkaew/Breathe-th/actions/workflows/pages.yml/badge.svg)](https://github.com/Pornpipat-Ketkaew/Breathe-th/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-teal.svg)](LICENSE)
 
-**Live site → https://pornpipat-ketkaew.github.io/breathe-th/**
+**Live site → https://pornpipat-ketkaew.github.io/Breathe-th/**
 
 PM2.5 air quality, a 4-day forecast and plain-language health advice for **all 77 provinces of Thailand**, in **Thai and English**.
 Every dry season millions of people in Bangkok and the North ask the same question each morning: *is the air safe today, and when is it safe to go out?*
