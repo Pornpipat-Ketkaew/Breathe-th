@@ -1,0 +1,16 @@
+{
+  "name": "Breathe TH · PM2.5 Thailand",
+  "short_name": "Breathe TH",
+  "description": "Hourly PM2.5, 4-day forecast and health advice for all 77 provinces of Thailand.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7f6",
+  "theme_color": "#0f766e",
+  "lang": "th",
+  "icons": [
+    { "src": "public/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "public/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "public/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
