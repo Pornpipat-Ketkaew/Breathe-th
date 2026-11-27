@@ -1,0 +1,25 @@
+import { defineConfig, devices } from '@playwright/test';
+
+const executablePath = process.env.PW_CHROMIUM_PATH || undefined;
+
+export default defineConfig({
+  testDir: 'tests/e2e',
+  fullyParallel: true,
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? 'github' : 'list',
+  use: {
+    baseURL: 'http://localhost:4173',
+    trace: 'off',
+    launchOptions: { executablePath },
+  },
+  projects: [
+    { name: 'desktop', use: { ...devices['Desktop Chrome'], launchOptions: { executablePath } } },
+    { name: 'mobile', use: { ...devices['Pixel 7'], launchOptions: { executablePath } } },
+  ],
+  webServer: {
+    command: 'node scripts/serve.js',
+    env: { PORT: '4173' },
+    url: 'http://localhost:4173/',
+    reuseExistingServer: !process.env.CI,
+  },
+});
