@@ -20,7 +20,7 @@ Breathe TH answers that in one glance, on any phone, for free.
 | | |
 |---|---|
 | 🎯 **PM2.5 right now** | Big, colour-coded reading with the Thai level name, trend for the next 3 hours, how many times over the WHO guideline it is, and a "≈ N cigarettes a day" comparison that makes the number easy to understand. |
-| 🇹🇭 **Thai AQI, done properly** | Implements the Pollution Control Department's 2023 PM2.5 breakpoints (24-hour average, interpolated sub-index). US AQI, PM10 and UV index shown alongside. |
+| 🇹🇭 **Thai AQI, done properly** | Implements the Pollution Control Department's 2023 PM2.5 breakpoints (24-hour average, interpolated sub-index). PM10 and UV index shown alongside. |
 | 🩺 **Health advice** | Official PCD wording for everyone and for sensitive groups (children, older adults, pregnant women, heart and lung patients), plus a simple "do I need an N95?" answer. |
 | 🕒 **Best time to be outside** | Finds the cleanest 2-hour window between 06:00 and 22:00 in the next 24 hours: when to run, walk the kids to school or open the windows. |
 | 📈 **Hourly chart** | Past 24 h and the next 72 h, drawn as dependency-free SVG with the level bands behind it. Works with mouse, touch and keyboard (← →, Shift for 6 h jumps), and has a data-table alternative for screen readers. |

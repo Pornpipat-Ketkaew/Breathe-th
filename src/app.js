@@ -186,8 +186,6 @@ function renderForecast() {
   $('#s-avg').textContent = fmtNum(avg);
   $('#s-pm10').textContent = fmtNum(f.current.pm10 ?? f.pm10[idx]);
   $('#s-uv').textContent = fmtNum(f.current.uv ?? f.uv[idx], 1);
-  const us = f.current.usAqi ?? f.usAqi[idx];
-  $('#s-usaqi').textContent = typeof us === 'number' ? `${tr('usAqi')} ${Math.round(us)}` : '';
 
   const lid = level?.id ?? 'moderate';
   $('#adv-general').textContent = tr('adviceGeneral_' + lid);
