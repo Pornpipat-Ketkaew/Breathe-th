@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/Pornpipat-Ketkaew/Breathe-th/actions/workflows/ci.yml/badge.svg)](https://github.com/Pornpipat-Ketkaew/Breathe-th/actions/workflows/ci.yml)
 [![Deploy](https://github.com/Pornpipat-Ketkaew/Breathe-th/actions/workflows/pages.yml/badge.svg)](https://github.com/Pornpipat-Ketkaew/Breathe-th/actions/workflows/pages.yml)
+[![Release](https://img.shields.io/github/v/release/Pornpipat-Ketkaew/Breathe-th)](https://github.com/Pornpipat-Ketkaew/Breathe-th/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-teal.svg)](LICENSE)
 
 **Live site → https://pornpipat-ketkaew.github.io/Breathe-th/**
@@ -104,6 +105,18 @@ Or open the folder with any static server. Screenshots in `docs/` are regenerate
 - Province outlines come from [Natural Earth](https://www.naturalearthdata.com/) (public domain), simplified for the web.
 - The cigarette comparison follows Berkeley Earth's rule of thumb (22 µg/m³ for 24 hours ≈ one cigarette). It is a communication aid, not a medical measure.
 - This site gives general information, not medical advice.
+
+## Roadmap
+
+- [ ] Show the nearest Pollution Control Department station reading next to the model estimate
+- [ ] Optional alert when tomorrow's air in your province reaches "affects health"
+- [ ] District-level values for Bangkok and Chiang Mai
+
+Ideas and bug reports are welcome in the [issues](https://github.com/Pornpipat-Ketkaew/Breathe-th/issues).
+
+## Contributing
+
+Pull requests are welcome, especially translation fixes. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first, and see [CHANGELOG.md](CHANGELOG.md) for what changed in each version. Security problems: see [SECURITY.md](SECURITY.md).
 
 ---
 

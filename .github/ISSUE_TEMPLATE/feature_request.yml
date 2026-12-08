@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest something that would make the site more useful.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to know or do that the site doesn't help with today?
+      placeholder: I want to know whether to open the windows tonight...
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+    validations:
+      required: true

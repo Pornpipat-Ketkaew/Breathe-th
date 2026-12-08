@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Official station data (Air4Thai)
+    url: http://air4thai.pcd.go.th/
+    about: Measurements from the Pollution Control Department's monitoring stations.
+  - name: Security problem
+    url: https://github.com/Pornpipat-Ketkaew/Breathe-th/security/advisories/new
+    about: Please report security problems privately, not in a public issue.
