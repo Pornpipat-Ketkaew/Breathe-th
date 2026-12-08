@@ -1,9 +1,9 @@
 // Offline support: cache the app shell, serve it stale-while-revalidate.
 // API responses are cached separately in localStorage by src/api.js.
-const VERSION = 'breathe-th-v1';
+const VERSION = 'breathe-th-v2';
 const SHELL = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
-  'src/app.js', 'src/aqi.js', 'src/api.js', 'src/chart.js', 'src/i18n.js', 'src/provinces.js',
+  'src/app.js', 'src/aqi.js', 'src/api.js', 'src/chart.js', 'src/i18n.js', 'src/provinces.js', 'src/map-data.js',
   'public/icon.svg', 'public/icon-192.png',
 ];
 

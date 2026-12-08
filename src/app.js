@@ -6,6 +6,7 @@ import { forecastUrl, snapshotUrl, parseForecast, parseSnapshot, fetchJson } fro
 import { PROVINCES, REGIONS, provinceById, searchProvinces } from './provinces.js';
 import { t, detectLang, maskKey } from './i18n.js';
 import { renderChart } from './chart.js';
+import { MAP_VIEWBOX, MAP_PATHS } from './map-data.js';
 
 const $ = (sel) => document.querySelector(sel);
 const store = (() => { try { return window.localStorage; } catch { return null; } })();
@@ -54,8 +55,11 @@ function applyStaticText() {
 
   $('#legend').innerHTML = LEVELS.map((l) => {
     const range = l.max === Infinity ? `> 75 µg/m³ · AQI 200+` : `${l.min === 0 ? 0 : l.min}–${l.max} µg/m³ · AQI ${l.aqiMin}–${l.aqiMax}`;
-    return `<li style="--c:${l.color}"><i></i><b>${tr('level_' + l.id)}</b><span>${range}</span></li>`;
+    return `<li style="--c:${l.color}"><b>${tr('level_' + l.id)}</b><span>${range}</span></li>`;
   }).join('');
+  for (const path of document.querySelectorAll('#map path')) {
+    path.querySelector('title').textContent = placeName(provinceById(path.dataset.id));
+  }
 
   const region = $('#region');
   region.innerHTML = [`<option value="all">${tr('allRegions')}</option>`, ...REGIONS.map((r) => `<option value="${r}">${tr('region_' + r)}</option>`)].join('');
@@ -116,6 +120,44 @@ function setupSearch() {
   input.addEventListener('blur', () => setTimeout(close, 100));
 }
 
+/* ---------- Scale bar + map (built once) ---------- */
+
+// The bar shows 0–100 µg/m³; the last level is open-ended.
+const SCALE_MAX = 100;
+const scalePos = (v) => `${(Math.min(Math.max(v, 0), SCALE_MAX) / SCALE_MAX) * 100}%`;
+
+function setupScale() {
+  $('#scale-bar').innerHTML = LEVELS.map((l) => {
+    const width = Math.min(l.max, SCALE_MAX) - (l.min === 0 ? 0 : l.min - 0.1);
+    return `<i style="--c:${l.color};flex:${width}"></i>`;
+  }).join('');
+  $('#scale-ticks').innerHTML = [0, 15, 25, 37.5, 75].map((v) => `<span style="left:${scalePos(v)}">${v}</span>`).join('');
+}
+
+function setupMap() {
+  const svg = $('#map');
+  svg.setAttribute('viewBox', MAP_VIEWBOX);
+  svg.innerHTML = PROVINCES.map((p) => `<path d="${MAP_PATHS[p.id]}" data-id="${p.id}"><title></title></path>`).join('');
+  // The map is a mouse/touch shortcut; keyboard and screen-reader users get the same
+  // choices from the ranking list next to it, so the map itself stays aria-hidden.
+  svg.addEventListener('click', (e) => {
+    const path = e.target.closest('path[data-id]');
+    if (path) selectProvince(path.dataset.id);
+  });
+}
+
+function colorMap() {
+  if (!state.snapshot) return;
+  PROVINCES.forEach((p, i) => {
+    const v = state.snapshot[i];
+    const path = document.querySelector(`#map path[data-id="${p.id}"]`);
+    if (!path) return;
+    const l = v === null ? null : levelFor(v);
+    path.style.setProperty('--c', l ? l.color : '');
+    path.querySelector('title').textContent = `${placeName(p)}${v === null ? '' : ` · ${Math.round(v)} µg/m³`}`;
+  });
+}
+
 /* ---------- Data loading ---------- */
 
 async function loadForecast() {
@@ -154,7 +196,6 @@ function setLevelTheme(level) {
   const root = document.documentElement;
   root.style.setProperty('--lvl', level ? level.color : '#9aa7a4');
   root.style.setProperty('--lvl-ink', level ? level.ink : '#13201d');
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', level ? level.color : '#0f766e');
 }
 
 function renderForecast() {
@@ -171,6 +212,7 @@ function renderForecast() {
   $('#updated').textContent = tr('updated', { time: fmt({ dateStyle: 'medium', timeStyle: 'short' }).format(new Date(state.fetchedAt)) });
   $('#pm-now').textContent = fmtNum(pmNow);
   $('#level-name').textContent = level ? tr('level_' + level.id) : '–';
+  $('#scale-marker').style.left = scalePos(pmNow ?? 0);
 
   const tnd = trend(f.pm25, idx);
   const trendEl = $('#trend');
@@ -201,6 +243,7 @@ function renderForecast() {
   notice.hidden = !state.stale;
   notice.textContent = state.stale ? tr('offline') : '';
 
+  renderHourly(idx);
   renderChartSection(idx);
   renderDaily(idx);
   highlightRanking();
@@ -213,6 +256,23 @@ function dayWord(localIso) {
   const tomorrow = new Date(Date.parse(today + 'T00:00:00Z') + 86400e3).toISOString().slice(0, 10);
   if (day === tomorrow) return tr('tomorrow');
   return fmt({ weekday: 'short' }).format(toDate(localIso));
+}
+
+function renderHourly(idx) {
+  const f = state.forecast;
+  const cells = [];
+  for (let i = idx; i < Math.min(f.time.length, idx + 24); i++) {
+    const v = f.pm25[i];
+    const l = levelFor(v);
+    const time = f.time[i];
+    const midnight = i !== idx && hhmm(time) === '00:00';
+    const label = i === idx ? tr('now') : midnight ? fmt({ weekday: 'short' }).format(toDate(time)) : hhmm(time);
+    cells.push(`<li class="${i === idx ? 'is-now' : ''}${midnight ? ' is-day' : ''}" style="--c:${l ? l.color : 'var(--surface-2)'}">
+      <time datetime="${time}">${label}</time><b>${fmtNum(v)}</b><i aria-hidden="true"></i>
+      <span class="sr-only">${l ? tr('level_' + l.id) : ''}</span>
+    </li>`);
+  }
+  $('#hourly').innerHTML = cells.join('');
 }
 
 function renderChartSection(idx) {
@@ -263,12 +323,11 @@ function renderDaily(idx) {
   const dateFmt = fmt({ day: 'numeric', month: 'short' });
   $('#daily').innerHTML = days.map((d) => {
     const l = levelFor(d.avg);
-    return `<li class="day" style="--c:${l.color};--ci:${l.ink}">
-      <span class="day-name">${dayWord(d.date + 'T12:00')}</span>
-      <span class="day-date">${dateFmt.format(toDate(d.date + 'T12:00'))}</span>
-      <span class="day-avg">${fmtNum(d.avg)} <small>µg/m³ ${tr('dailyAvg')}</small></span>
-      <span class="pill">${tr('level_' + l.id)}</span>
-      <span class="muted small">${tr('dailyMax')} ${fmtNum(d.max)}</span>
+    return `<li class="day" style="--c:${l.color}">
+      <span class="day-name">${dayWord(d.date + 'T12:00')}<small>${dateFmt.format(toDate(d.date + 'T12:00'))}</small></span>
+      <span class="day-level"><i aria-hidden="true"></i>${tr('level_' + l.id)}</span>
+      <span class="day-num"><b>${fmtNum(d.avg)}</b><small>${tr('dailyAvg')} µg/m³</small></span>
+      <span class="day-num"><b>${fmtNum(d.max)}</b><small>${tr('dailyMax')}</small></span>
     </li>`;
   }).join('');
 }
@@ -282,7 +341,6 @@ function renderRanking() {
   else if (state.sort === 'best') rows.sort((a, b) => a.v - b.v);
   else rows.sort((a, b) => collator.compare(placeName(a.p), placeName(b.p)));
 
-  const max = Math.max(50, ...rows.map((r) => r.v));
   const bad = rows.filter((r) => levelFor(r.v).id === 'sensitive' || levelFor(r.v).id === 'unhealthy').length;
   $('#rank-summary').textContent = tr('rankSummary', { n: bad });
   const limit = 10;
@@ -294,12 +352,13 @@ function renderRanking() {
   more.textContent = state.rankExpanded ? tr('showLess') : tr('showAll', { n: rows.length });
   $('#rank').innerHTML = shown.map((r, i) => {
     const l = levelFor(r.v);
-    return `<li><button type="button" data-id="${r.p.id}" style="--c:${l.color};--ci:${l.ink}" aria-label="${placeName(r.p)}: ${Math.round(r.v)} µg/m³, ${tr('level_' + l.id)}">
+    return `<li><button type="button" data-id="${r.p.id}" style="--c:${l.color}" aria-label="${placeName(r.p)}: ${Math.round(r.v)} µg/m³, ${tr('level_' + l.id)}">
       <span class="n">${i + 1}</span>
-      <span class="name"><span>${placeName(r.p)}</span><span class="bar"><i style="width:${Math.max(3, (r.v / max) * 100).toFixed(1)}%"></i></span></span>
+      <span class="name">${placeName(r.p)}</span>
       <span class="val">${Math.round(r.v)}</span>
     </button></li>`;
   }).join('');
+  colorMap();
   highlightRanking();
 }
 
@@ -307,6 +366,11 @@ function highlightRanking() {
   for (const b of document.querySelectorAll('#rank button')) {
     if (b.dataset.id === state.place?.id) b.setAttribute('aria-current', 'true');
     else b.removeAttribute('aria-current');
+  }
+  for (const path of document.querySelectorAll('#map path')) {
+    const on = path.dataset.id === state.place?.id;
+    path.classList.toggle('is-current', on);
+    if (on) path.parentNode.appendChild(path); // draw the outline on top of its neighbours
   }
 }
 
@@ -431,6 +495,8 @@ function initialPlace() {
 }
 
 function init() {
+  setupScale();
+  setupMap();
   applyStaticText();
   setupSearch();
   setupLocate();

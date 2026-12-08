@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Breathe TH · ค่าฝุ่น PM2.5 วันนี้ทั่วประเทศไทย</title>
   <meta name="description" content="ค่าฝุ่น PM2.5 รายชั่วโมง พยากรณ์ 4 วัน และคำแนะนำสุขภาพสำหรับ 77 จังหวัดของไทย · Hourly PM2.5, 4-day forecast and health advice for all 77 provinces of Thailand.">
-  <meta name="theme-color" content="#0f766e">
+  <meta name="theme-color" content="#f6f6f3">
   <meta property="og:title" content="Breathe TH · PM2.5 Thailand">
   <meta property="og:description" content="Hourly PM2.5, 4-day forecast and health advice for all 77 provinces of Thailand. ภาษาไทย / English.">
   <meta property="og:type" content="website">
@@ -25,17 +25,7 @@
 
   <header class="topbar">
     <div class="wrap topbar-in">
-      <a class="brand" href="./" aria-label="Breathe TH">
-        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="public/icon.svg#mark"/></svg>
-        <span>Breathe <b>TH</b></span>
-      </a>
-      <button id="lang" class="chip-btn" type="button" lang="en" data-i18n="langSwitch" data-i18n-aria="langSwitchLabel" aria-label="Switch to English">English</button>
-    </div>
-  </header>
-
-  <main id="main" class="wrap" tabindex="-1">
-    <section class="intro" aria-labelledby="tagline">
-      <p id="tagline" class="tagline" data-i18n="tagline">ค่าฝุ่น PM2.5 รายชั่วโมง พยากรณ์ล่วงหน้า 4 วัน และคำแนะนำสุขภาพ ครบทั้ง 77 จังหวัด</p>
+      <a class="brand" href="./" aria-label="Breathe TH">Breathe<span>TH</span></a>
       <div class="picker" role="search">
         <label for="search" class="sr-only" data-i18n="searchLabel">เลือกจังหวัด</label>
         <div class="combo">
@@ -50,74 +40,90 @@
           <span data-i18n="useLocation">ใช้ตำแหน่งของฉัน</span>
         </button>
       </div>
-      <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
-    </section>
+      <button id="lang" class="lang-btn" type="button" lang="en" data-i18n="langSwitch" data-i18n-aria="langSwitchLabel" aria-label="Switch to English">English</button>
+    </div>
+  </header>
 
-    <div id="error" class="card error" role="alert" hidden>
+  <main id="main" class="wrap" tabindex="-1">
+    <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+
+    <div id="error" class="error" role="alert" hidden>
       <h2 data-i18n="errorTitle">โหลดข้อมูลไม่สำเร็จ</h2>
       <p data-i18n="errorBody">ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง</p>
       <button id="retry" class="btn" type="button" data-i18n="retry">ลองใหม่</button>
     </div>
 
-    <div id="dashboard" class="grid" aria-busy="true">
-      <section id="now" class="card now" aria-labelledby="place" aria-live="polite">
-        <div class="now-head">
-          <div>
+    <div id="dashboard" aria-busy="true">
+      <div class="top">
+        <section id="now" class="now" aria-labelledby="place" aria-live="polite">
+          <div class="now-head">
             <h1 id="place" class="place"><span class="skeleton" style="width:9ch">&nbsp;</span></h1>
-            <p id="updated" class="muted small"></p>
+            <button id="share" class="icon-btn" type="button" data-i18n-aria="share" aria-label="แชร์">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7c0 .3 0 .5.1.8L8.4 11.2a3 3 0 1 0 0 3.6l6.7 3.4A3 3 0 1 0 18 16Z"/></svg>
+            </button>
           </div>
-          <button id="share" class="icon-btn" type="button" data-i18n-aria="share" aria-label="แชร์">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7c0 .3 0 .5.1.8L8.4 11.2a3 3 0 1 0 0 3.6l6.7 3.4A3 3 0 1 0 18 16Z"/></svg>
-          </button>
+          <p id="updated" class="muted small"></p>
+
+          <div class="reading">
+            <p class="reading-num"><span class="sr-only" data-i18n="pmNow">PM2.5 ตอนนี้</span><span id="pm-now">–</span> <span class="unit">µg/m³ PM2.5</span></p>
+            <div class="reading-text">
+              <p class="level"><i class="swatch" aria-hidden="true"></i><span id="level-name">&nbsp;</span></p>
+              <p class="trend small" id="trend"></p>
+            </div>
+          </div>
+
+          <div class="scale" id="scale" aria-hidden="true">
+            <div class="scale-bar" id="scale-bar"></div>
+            <span class="scale-marker" id="scale-marker"></span>
+            <div class="scale-ticks" id="scale-ticks"></div>
+          </div>
+
+          <ul class="facts">
+            <li id="who"></li>
+            <li id="cig"></li>
+          </ul>
+
+          <dl class="stats">
+            <div><dt data-i18n="thaiAqi">AQI ประเทศไทย</dt><dd id="s-thai">–</dd><dd class="hint" data-i18n="thaiAqiHint">จากค่าเฉลี่ย 24 ชม.</dd></div>
+            <div><dt data-i18n="avg24">เฉลี่ย 24 ชม.</dt><dd id="s-avg">–</dd><dd class="hint">µg/m³</dd></div>
+            <div><dt data-i18n="pm10">PM10</dt><dd id="s-pm10">–</dd><dd class="hint">µg/m³</dd></div>
+            <div><dt data-i18n="uv">ดัชนี UV</dt><dd id="s-uv">–</dd><dd class="hint">0–11+</dd></div>
+          </dl>
+        </section>
+
+        <section class="advice" aria-labelledby="advice-title">
+          <h2 id="advice-title" data-i18n="adviceTitle">คำแนะนำสุขภาพ</h2>
+          <dl class="advice-list">
+            <div>
+              <dt data-i18n="general">ประชาชนทั่วไป</dt>
+              <dd id="adv-general"><span class="skeleton" style="width:100%">&nbsp;</span></dd>
+            </div>
+            <div>
+              <dt><span data-i18n="sensitive">กลุ่มเสี่ยง</span> <span class="dt-hint" data-i18n="sensitiveHint"></span></dt>
+              <dd id="adv-sensitive"><span class="skeleton" style="width:100%">&nbsp;</span></dd>
+            </div>
+            <div>
+              <dt data-i18n="maskTitle">ควรใส่หน้ากากไหม</dt>
+              <dd id="mask" class="strong">–</dd>
+            </div>
+            <div>
+              <dt data-i18n="bestTitle">ช่วงเวลาที่อากาศดีที่สุด</dt>
+              <dd id="best" class="strong">–</dd>
+              <dd class="muted small" data-i18n="bestHint"></dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="hourly-title">
+        <div class="section-head">
+          <h2 id="hourly-title" data-i18n="hourlyTitle">24 ชั่วโมงข้างหน้า</h2>
         </div>
-        <div class="now-main">
-          <div class="dial" id="dial">
-            <span class="dial-label" data-i18n="pmNow">PM2.5 ตอนนี้</span>
-            <span class="dial-value" id="pm-now">–</span>
-            <span class="dial-unit">µg/m³</span>
-          </div>
-          <div class="now-text">
-            <p class="level" id="level-name">&nbsp;</p>
-            <p class="trend small" id="trend"></p>
-            <ul class="facts">
-              <li id="who"></li>
-              <li id="cig"></li>
-            </ul>
-          </div>
-        </div>
-        <dl class="stats">
-          <div><dt data-i18n="thaiAqi">AQI ประเทศไทย</dt><dd id="s-thai">–</dd><dd class="hint" data-i18n="thaiAqiHint">จากค่าเฉลี่ย 24 ชม.</dd></div>
-          <div><dt data-i18n="avg24">เฉลี่ย 24 ชม.</dt><dd id="s-avg">–</dd><dd class="hint">µg/m³</dd></div>
-          <div><dt data-i18n="pm10">PM10</dt><dd id="s-pm10">–</dd><dd class="hint">µg/m³</dd></div>
-          <div><dt data-i18n="uv">ดัชนี UV</dt><dd id="s-uv">–</dd><dd class="hint">0–11+</dd></div>
-        </dl>
+        <ol id="hourly" class="hourly" tabindex="0" aria-labelledby="hourly-title"></ol>
       </section>
 
-      <section class="card advice" aria-labelledby="advice-title">
-        <h2 id="advice-title" data-i18n="adviceTitle">คำแนะนำสุขภาพ</h2>
-        <div class="advice-item">
-          <h3 data-i18n="general">ประชาชนทั่วไป</h3>
-          <p id="adv-general"><span class="skeleton" style="width:100%">&nbsp;</span></p>
-        </div>
-        <div class="advice-item">
-          <h3><span data-i18n="sensitive">กลุ่มเสี่ยง</span> <span class="muted small" data-i18n="sensitiveHint"></span></h3>
-          <p id="adv-sensitive"><span class="skeleton" style="width:100%">&nbsp;</span></p>
-        </div>
-        <div class="mini-cards">
-          <div class="mini">
-            <h3 data-i18n="maskTitle">ควรใส่หน้ากากไหม</h3>
-            <p id="mask" class="mini-value">–</p>
-          </div>
-          <div class="mini">
-            <h3 data-i18n="bestTitle">ช่วงเวลาที่อากาศดีที่สุด</h3>
-            <p id="best" class="mini-value">–</p>
-            <p class="muted small" data-i18n="bestHint"></p>
-          </div>
-        </div>
-      </section>
-
-      <section class="card wide" aria-labelledby="chart-title">
-        <div class="card-head">
+      <section class="section" aria-labelledby="chart-title">
+        <div class="section-head">
           <div>
             <h2 id="chart-title" data-i18n="chartTitle">PM2.5 รายชั่วโมง</h2>
             <p class="muted small" data-i18n="chartSub">ย้อนหลัง 24 ชม. และพยากรณ์ล่วงหน้า 72 ชม.</p>
@@ -134,33 +140,42 @@
         </details>
       </section>
 
-      <section class="card wide" aria-labelledby="daily-title">
-        <h2 id="daily-title" data-i18n="dailyTitle">แนวโน้มรายวัน</h2>
+      <section class="section" aria-labelledby="daily-title">
+        <div class="section-head">
+          <h2 id="daily-title" data-i18n="dailyTitle">แนวโน้มรายวัน</h2>
+        </div>
         <ol id="daily" class="daily"></ol>
       </section>
 
-      <section class="card wide" aria-labelledby="rank-title">
-        <div class="card-head">
+      <section class="section" aria-labelledby="rank-title">
+        <div class="section-head">
           <div>
             <h2 id="rank-title" data-i18n="rankTitle">ทั่วประเทศตอนนี้</h2>
             <p class="muted small" data-i18n="rankSub"></p>
           </div>
-          <div class="rank-controls">
-            <label class="sr-only" for="region" data-i18n="allRegions">ทุกภาค</label>
-            <select id="region" class="select"></select>
-            <div class="seg" role="group" aria-label="Sort">
-              <button type="button" data-sort="worst" aria-pressed="true" data-i18n="rankWorst">แย่สุดก่อน</button>
-              <button type="button" data-sort="best" aria-pressed="false" data-i18n="rankBest">ดีสุดก่อน</button>
-              <button type="button" data-sort="az" aria-pressed="false" data-i18n="rankAz">ก–ฮ</button>
+        </div>
+        <div class="country">
+          <figure class="map-wrap">
+            <svg id="map" class="map" aria-hidden="true"></svg>
+            <figcaption id="rank-summary" class="muted small" aria-live="polite"></figcaption>
+          </figure>
+          <div class="rank-wrap">
+            <div class="rank-controls">
+              <label class="sr-only" for="region" data-i18n="allRegions">ทุกภาค</label>
+              <select id="region" class="select"></select>
+              <div class="seg" role="group" aria-label="Sort">
+                <button type="button" data-sort="worst" aria-pressed="true" data-i18n="rankWorst">แย่สุดก่อน</button>
+                <button type="button" data-sort="best" aria-pressed="false" data-i18n="rankBest">ดีสุดก่อน</button>
+                <button type="button" data-sort="az" aria-pressed="false" data-i18n="rankAz">ก–ฮ</button>
+              </div>
             </div>
+            <ol id="rank" class="rank"></ol>
+            <button id="rank-more" class="btn rank-more" type="button" aria-controls="rank" aria-expanded="false" hidden></button>
           </div>
         </div>
-        <p id="rank-summary" class="muted small" aria-live="polite"></p>
-        <ol id="rank" class="rank"></ol>
-        <button id="rank-more" class="btn rank-more" type="button" aria-controls="rank" aria-expanded="false" hidden></button>
       </section>
 
-      <section class="card wide about" aria-labelledby="legend-title">
+      <section class="section about" aria-labelledby="legend-title">
         <h2 id="legend-title" data-i18n="legendTitle">ระดับคุณภาพอากาศ (เกณฑ์ประเทศไทย)</h2>
         <ol id="legend" class="legend"></ol>
         <h2 data-i18n="aboutTitle">เกี่ยวกับข้อมูล</h2>
@@ -172,9 +187,11 @@
   </main>
 
   <footer class="wrap footer">
+    <p data-i18n="tagline">ค่าฝุ่น PM2.5 รายชั่วโมง พยากรณ์ล่วงหน้า 4 วัน และคำแนะนำสุขภาพ ครบทั้ง 77 จังหวัด</p>
     <p><span data-i18n="footer">โปรเจกต์โอเพนซอร์ส · ข้อมูลจาก Open-Meteo / CAMS</span> ·
       <a href="https://github.com/Pornpipat-Ketkaew/Breathe-th" rel="noopener" data-i18n="source">ซอร์สโค้ด</a> ·
-      <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0)</p>
+      <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a> (CC BY 4.0) ·
+      <span data-i18n="mapCredit">แผนที่</span> <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a></p>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>

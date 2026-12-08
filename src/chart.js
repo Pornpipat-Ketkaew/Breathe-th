@@ -40,7 +40,7 @@ export function renderChart(root, opts) {
     const lo = l.min === 0 ? 0 : l.min - 0.1;
     if (lo >= yMax) break;
     const hi = Math.min(l.max, yMax);
-    bands += `<rect x="${PAD.left}" width="${iw}" y="${y(hi)}" height="${y(lo) - y(hi)}" fill="${l.color}" opacity="0.13"/>`;
+    bands += `<rect x="${PAD.left}" width="${iw}" y="${y(hi)}" height="${y(lo) - y(hi)}" fill="${l.color}" opacity="0.09"/>`;
   }
 
   // Grid lines at the level breakpoints.
@@ -79,13 +79,6 @@ export function renderChart(root, opts) {
     }
     return d;
   };
-  const areaFor = (start, end) => {
-    const pts = [];
-    for (let i = start; i <= end; i++) if (typeof pm25[i] === 'number') pts.push([x(i), y(pm25[i])]);
-    if (pts.length < 2) return '';
-    return `M${pts[0][0]},${y(0)}` + pts.map(([px, py]) => `L${px.toFixed(1)},${py.toFixed(1)}`).join('') + `L${pts[pts.length - 1][0]},${y(0)}Z`;
-  };
-
   // Vertical gradient so the line takes the colour of the level it is in.
   const stops = [];
   for (const l of LEVELS) {
@@ -102,12 +95,10 @@ export function renderChart(root, opts) {
     <svg xmlns="${NS}" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="${uid}" gradientUnits="userSpaceOnUse" x1="0" y1="${y(0)}" x2="0" y2="${y(yMax)}">${stops.join('')}</linearGradient>
-        <linearGradient id="${uid}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity="0.18"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>
       </defs>
       ${bands}${grid}${ticks}
-      <path d="${areaFor(from, to)}" fill="url(#${uid}a)" class="area"/>
-      <path d="${pathFor(from, nowIdx)}" fill="none" stroke="url(#${uid})" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="${pathFor(nowIdx, to)}" fill="none" stroke="url(#${uid})" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>
+      <path d="${pathFor(from, nowIdx)}" fill="none" stroke="url(#${uid})" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="${pathFor(nowIdx, to)}" fill="none" stroke="url(#${uid})" stroke-width="2.25" stroke-dasharray="2 4" stroke-linecap="round"/>
       <line x1="${nowX}" x2="${nowX}" y1="${PAD.top}" y2="${PAD.top + ih}" class="nowline"/>
       <text x="${nowX}" y="${PAD.top - 4}" class="nowlab" text-anchor="middle">${esc(opts.nowLabel)}</text>
       <g class="cursor" style="display:none">
