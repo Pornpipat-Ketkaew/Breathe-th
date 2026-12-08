@@ -11,7 +11,7 @@ const shots = [
   { file: 'docs/og.png', url: '?p=chiang-mai&lang=en', viewport: { width: 1200, height: 630 }, scheme: 'light', scale: 1 },
 ];
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM_PATH || undefined });
 for (const s of shots) {
   const ctx = await browser.newContext(s.device ?? { viewport: s.viewport, deviceScaleFactor: s.scale ?? 2 });
   const page = await ctx.newPage();

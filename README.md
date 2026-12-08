@@ -19,17 +19,27 @@ Breathe TH answers that in one glance, on any phone, for free.
 
 | | |
 |---|---|
-| 🎯 **PM2.5 right now** | Big, colour-coded reading with the Thai level name, trend for the next 3 hours, how many times over the WHO guideline it is, and a "≈ N cigarettes a day" comparison that makes the number easy to understand. |
-| 🇹🇭 **Thai AQI, done properly** | Implements the Pollution Control Department's 2023 PM2.5 breakpoints (24-hour average, interpolated sub-index). PM10 and UV index shown alongside. |
-| 🩺 **Health advice** | Official PCD wording for everyone and for sensitive groups (children, older adults, pregnant women, heart and lung patients), plus a simple "do I need an N95?" answer. |
-| 🕒 **Best time to be outside** | Finds the cleanest 2-hour window between 06:00 and 22:00 in the next 24 hours: when to run, walk the kids to school or open the windows. |
-| 📈 **Hourly chart** | Past 24 h and the next 72 h, drawn as dependency-free SVG with the level bands behind it. Works with mouse, touch and keyboard (← →, Shift for 6 h jumps), and has a data-table alternative for screen readers. |
-| 📅 **Daily outlook** | Average and peak for today and the next 3 days. |
-| 🗺️ **Across Thailand now** | All 77 provinces in one request, sortable (worst, best, A–Z) and filterable by region. Tap one to open it. |
-| 📍 **Use my location** | Uses the browser's geolocation and names the nearest province. |
-| 🌏 **Thai / English** | Full translation, language remembered and kept in shareable links (`?p=chiang-mai&lang=en`). Thai dates use the Buddhist calendar automatically. |
-| 📴 **Works offline** | Service worker caches the app; the last data is saved and shown with a clear "offline" notice. Installable as a PWA. |
-| ♿ **Accessible** | Semantic HTML, ARIA combobox for search, skip link, visible focus, live regions, colour never used alone, WCAG AA contrast checked by axe in CI, respects reduced motion. Light and dark themes. |
+| **PM2.5 right now** | The reading with its Thai level, a scale bar showing where it sits between "very good" and "affects health", the trend for the next 3 hours, how many times over the WHO guideline it is, and a "≈ N cigarettes a day" comparison that makes the number easy to understand. |
+| **Thai AQI, done properly** | Implements the Pollution Control Department's 2023 PM2.5 breakpoints (24-hour average, interpolated sub-index). PM10 and UV index shown alongside. |
+| **Health advice** | Official PCD wording for everyone and for sensitive groups (children, older adults, pregnant women, heart and lung patients), plus a simple "do I need an N95?" answer. |
+| **Best time to be outside** | Finds the cleanest 2-hour window between 06:00 and 22:00 in the next 24 hours: when to run, walk the kids to school or open the windows. |
+| **Next 24 hours** | One cell per hour, coloured by level, so you can see at a glance when the air gets better or worse. |
+| **Hourly chart** | Past 24 h and the next 72 h, drawn as dependency-free SVG with the level bands behind it. Works with mouse, touch and keyboard (← →, Shift for 6 h jumps), and has a data-table alternative for screen readers. |
+| **Daily outlook** | Average and peak for today and the next 3 days. |
+| **Map of Thailand** | All 77 provinces coloured by their PM2.5 right now, next to a ranking that sorts (worst, best, A–Z) and filters by region. Tap a province on either to open it. |
+| **Use my location** | Uses the browser's geolocation and names the nearest province. |
+| **Thai / English** | Full translation, language remembered and kept in shareable links (`?p=chiang-mai&lang=en`). Thai dates use the Buddhist calendar automatically. |
+| **Works offline** | Service worker caches the app; the last data is saved and shown with a clear "offline" notice. Installable as a PWA. |
+| **Accessible** | Semantic HTML, ARIA combobox for search, skip link, visible focus, live regions, colour never used alone, WCAG AA contrast checked by axe in CI, respects reduced motion. Light and dark themes. |
+
+## Design
+
+The layout follows air-quality and weather services such as IQAir, AQICN and yr.no rather than a landing-page template:
+
+- **Colour means air quality.** The interface is neutral (off-white, near-black text, grey rules); the only strong colours are the five Thai AQI levels, so they stand out wherever they appear.
+- **Data before decoration.** The reading is a large number with its level and a scale bar, not a badge. Forecasts are a strip of hourly cells and a table of days, and the country view is a real map.
+- **Rules instead of cards.** Sections are separated by whitespace and thin lines; there are no shadows, and every control uses the same small 6 px radius.
+- **Tabular figures** so numbers in lists and tables line up.
 
 ## How it works
 
@@ -38,7 +48,7 @@ Browser ──► Open-Meteo Air Quality API (free, no key, CORS)
               └─ Copernicus CAMS global forecast, ~11 km grid
 ```
 
-There is **no backend, no build step and no runtime dependency**: plain HTML, CSS and ES modules, about 28 KB gzipped in total, hosted on GitHub Pages.
+There is **no backend, no build step and no runtime dependency**: plain HTML, CSS and ES modules, about 49 KB gzipped in total (half of it is the province map), hosted on GitHub Pages.
 
 ```
 index.html          page structure (semantic, bilingual via data-i18n)
@@ -48,6 +58,7 @@ src/api.js          Open-Meteo URLs, response parsing, fetch with timeout + loca
 src/chart.js        SVG chart with tooltips and keyboard support
 src/i18n.js         Thai/English strings and language detection
 src/provinces.js    77 provinces (Thai/English names, coordinates, region) + search
+src/map-data.js     SVG outlines of the 77 provinces (generated by scripts/build-map.js from Natural Earth)
 src/app.js          UI wiring and state
 sw.js               offline app shell
 ```
@@ -89,7 +100,8 @@ Or open the folder with any static server. Screenshots in `docs/` are regenerate
 ## Data and limitations
 
 - Values are **model estimates** from the Copernicus Atmosphere Monitoring Service (CAMS), served by [Open-Meteo](https://open-meteo.com/) under CC BY 4.0. They are not station measurements and can differ from local readings, especially near fires or busy roads. For official station data see [Air4Thai](http://air4thai.pcd.go.th/) by the Pollution Control Department.
-- Province coordinates are the provincial seat, so one value represents the city, not the whole province.
+- Province coordinates are the provincial seat, so one value represents the city, not the whole province. The map colours each whole province with that value.
+- Province outlines come from [Natural Earth](https://www.naturalearthdata.com/) (public domain), simplified for the web.
 - The cigarette comparison follows Berkeley Earth's rule of thumb (22 µg/m³ for 24 hours ≈ one cigarette). It is a communication aid, not a medical measure.
 - This site gives general information, not medical advice.
 
@@ -103,7 +115,7 @@ Or open the folder with any static server. Screenshots in `docs/` are regenerate
 - คำแนะนำสุขภาพสำหรับประชาชนทั่วไปและกลุ่มเสี่ยง และควรใส่หน้ากาก N95 หรือไม่
 - **ช่วงเวลาที่อากาศดีที่สุด** ใน 24 ชั่วโมงข้างหน้า สำหรับออกกำลังกายหรือเปิดหน้าต่าง
 - กราฟรายชั่วโมง ย้อนหลัง 24 ชม. และพยากรณ์ 72 ชม. และแนวโน้มรายวัน 4 วัน
-- อันดับค่าฝุ่นทั่วประเทศ กรองตามภาคได้ และปุ่ม "ใช้ตำแหน่งของฉัน"
+- แผนที่ 77 จังหวัดระบายสีตามค่าฝุ่นตอนนี้ อันดับค่าฝุ่นทั่วประเทศ กรองตามภาคได้ และปุ่ม "ใช้ตำแหน่งของฉัน"
 - ใช้งานได้ทั้งภาษาไทยและอังกฤษ รองรับโหมดมืด และเปิดดูข้อมูลล่าสุดได้แม้ออฟไลน์
 
 ข้อมูลเป็นค่าประมาณจากแบบจำลอง CAMS ผ่าน Open-Meteo ไม่ใช่ค่าจากสถานีตรวจวัด
