@@ -1,10 +1,12 @@
 // Offline support: cache the app shell, serve it stale-while-revalidate.
 // API responses are cached separately in localStorage by src/api.js.
-const VERSION = 'breathe-th-v2';
+const VERSION = 'breathe-th-v3';
 const SHELL = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
   'src/app.js', 'src/aqi.js', 'src/api.js', 'src/chart.js', 'src/i18n.js', 'src/provinces.js', 'src/map-data.js',
   'public/icon.svg', 'public/icon-192.png',
+  'public/fonts/fonts.css', 'public/fonts/plex-thai-thai-400.woff2', 'public/fonts/plex-thai-thai-600.woff2',
+  'public/fonts/plex-thai-latin-400.woff2', 'public/fonts/plex-thai-latin-600.woff2',
 ];
 
 self.addEventListener('install', (event) => {

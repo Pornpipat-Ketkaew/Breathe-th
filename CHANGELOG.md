@@ -6,7 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- "Model estimate" label next to the update time, so it is clear the values are not station measurements.
+- A burning-season note (January to April) that the model often reads lower than ground stations, with a link to the Pollution Control Department's Air4Thai.
 - CodeQL security scanning on every push and weekly; results are in the Security tab.
+
+### Changed
+- The IBM Plex Sans Thai font is now served from the site itself (Thai and Latin subsets) instead of Google Fonts: no third-party requests besides the data API, and the font also works offline.
+
+### Fixed
+- The data notes said the CAMS grid is about 11 km; near Thailand Open-Meteo uses the global CAMS model, whose grid is about 45 km.
 
 ## [1.1.0] - 2026-12-08
 

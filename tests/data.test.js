@@ -51,7 +51,7 @@ test('every level and region has labels and advice in both languages', () => {
 });
 
 test('t fills placeholders and falls back safely', () => {
-  assert.equal(t('en', 'updated', { time: '10:00' }), 'Updated 10:00');
+  assert.equal(t('en', 'updated', { time: '10:00' }), 'Model estimate · updated 10:00');
   assert.equal(t('th', 'near', { place: 'ลำปาง' }), 'ใกล้ ลำปาง');
   assert.equal(t('en', 'near'), 'near {place}');
   assert.equal(t('xx', 'retry'), 'Try again');

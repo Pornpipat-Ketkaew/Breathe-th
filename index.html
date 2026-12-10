@@ -14,9 +14,8 @@
   <link rel="apple-touch-icon" href="public/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://air-quality-api.open-meteo.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+  <link rel="preload" href="public/fonts/plex-thai-thai-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="public/fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="src/app.js"></script>
 </head>
@@ -63,6 +62,8 @@
             </button>
           </div>
           <p id="updated" class="muted small"></p>
+          <p id="season-note" class="muted small" hidden><span data-i18n="seasonNote"></span>
+            <a href="http://air4thai.pcd.go.th/webV3/" rel="noopener">Air4Thai</a></p>
 
           <div class="reading">
             <p class="reading-num"><span class="sr-only" data-i18n="pmNow">PM2.5 ตอนนี้</span><span id="pm-now">–</span> <span class="unit">µg/m³ PM2.5</span></p>

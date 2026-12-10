@@ -46,7 +46,7 @@ The layout follows air-quality and weather services such as IQAir, AQICN and yr.
 
 ```
 Browser ──► Open-Meteo Air Quality API (free, no key, CORS)
-              └─ Copernicus CAMS global forecast, ~11 km grid
+              └─ Copernicus CAMS global forecast, ~45 km grid
 ```
 
 There is **no backend, no build step and no runtime dependency**: plain HTML, CSS and ES modules, about 49 KB gzipped in total (half of it is the province map), hosted on GitHub Pages.

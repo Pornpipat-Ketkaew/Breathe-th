@@ -1,6 +1,6 @@
 import {
   LEVELS, WHO_24H_GUIDELINE, levelFor, thaiAqi, rolling24h, cigarettes, nowIndex,
-  bestWindow, dailySummary, trend, nearest,
+  bestWindow, dailySummary, trend, nearest, isBurningSeason,
 } from './aqi.js';
 import { forecastUrl, snapshotUrl, parseForecast, parseSnapshot, fetchJson } from './api.js';
 import { PROVINCES, REGIONS, provinceById, searchProvinces } from './provinces.js';
@@ -210,6 +210,8 @@ function renderForecast() {
   setLevelTheme(level);
   $('#place').textContent = currentLabel();
   $('#updated').textContent = tr('updated', { time: fmt({ dateStyle: 'medium', timeStyle: 'short' }).format(new Date(state.fetchedAt)) });
+  // Global models read low in Southeast Asia's burning season, so say so then.
+  $('#season-note').hidden = !isBurningSeason(new Date(state.fetchedAt));
   $('#pm-now').textContent = fmtNum(pmNow);
   $('#level-name').textContent = level ? tr('level_' + level.id) : '–';
   $('#scale-marker').style.left = scalePos(pmNow ?? 0);

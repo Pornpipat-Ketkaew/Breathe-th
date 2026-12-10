@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   LEVELS, levelFor, thaiAqi, mean, rolling24h, cigarettes, nowIndex, bestWindow,
-  addHours, dailySummary, trend, haversineKm, nearest,
+  addHours, dailySummary, trend, haversineKm, nearest, isBurningSeason,
 } from '../src/aqi.js';
 import { hours } from './fixtures.js';
 
@@ -137,4 +137,11 @@ test('haversine and nearest place', () => {
   assert.ok(km > 570 && km < 600, `got ${km}`);
   assert.equal(nearest([bkk, cnx], 18.8, 99).place.id, 'cnx');
   assert.equal(nearest([], 0, 0), null);
+});
+
+test('burning season is January to April, in Thai time', () => {
+  assert.equal(isBurningSeason(new Date('2027-01-15T12:00:00Z')), true);
+  assert.equal(isBurningSeason(new Date('2027-04-30T12:00:00Z')), true);
+  assert.equal(isBurningSeason(new Date('2027-05-01T12:00:00Z')), false);
+  assert.equal(isBurningSeason(new Date('2026-12-31T18:00:00Z')), true); // already 1 Jan in Bangkok
 });
