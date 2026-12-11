@@ -1,5 +1,5 @@
 // Open-Meteo Air Quality API client (free, no key, CORS enabled).
-// Data: CAMS global atmospheric composition forecasts (~11 km grid near Thailand).
+// Data: CAMS global atmospheric composition forecasts (0.4° grid, about 45 km, near Thailand).
 // Docs: https://open-meteo.com/en/docs/air-quality-api
 
 export const API_BASE = 'https://air-quality-api.open-meteo.com/v1/air-quality';

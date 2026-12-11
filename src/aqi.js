@@ -203,3 +203,13 @@ export function nearest(places, lat, lon) {
   }
   return best;
 }
+
+/**
+ * January to April: crop and forest burning in northern Thailand and its
+ * neighbours. Global models such as CAMS tend to underestimate PM2.5 then.
+ * @param {Date} date
+ */
+export function isBurningSeason(date) {
+  const month = Number(new Intl.DateTimeFormat('en', { month: 'numeric', timeZone: 'Asia/Bangkok' }).format(date));
+  return month >= 1 && month <= 4;
+}
